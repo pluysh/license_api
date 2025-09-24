@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package panel;
+
+import "google/protobuf/timestamp.proto";
+
+message Soft {
+  string id = 1;
+  string name = 2;
+  string signature = 3;
+  string deadlines = 4;
+}
+
+
+message softResponse { Soft soft = 1; }
+
+message GenericResponse {
+  string status = 1;
+  string message = 2;
+}

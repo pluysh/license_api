@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package panel;
+
+import "admin.proto";
+
+message panelStatsInput {
+  string token = 1;
+  string limit = 2;
+  string page = 3;
+}
+
+message panelStats{
+    int32 users = 1;
+    int32 activeLicences = 2;
+    int32 soft = 3;
+    // string softInfo = 4  ;
+}
+
+message panelStatsResponse { panelStats answer = 1;}

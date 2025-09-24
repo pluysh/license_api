@@ -1,0 +1,711 @@
+openapi: "3.0.2"
+info:
+  title: API License
+  version: "1"
+  description: Документация
+  
+  
+servers:
+  - url: http://localhost:3001/
+components:
+  parameters:
+    authorizationToken:
+      name: token
+      in: query
+      description: "Put Acess Token from auth"
+      schema:
+        type: string
+        
+    softname:
+      name: softname
+      in: query
+      description: "Put new soft name"
+      schema:
+        type: string
+      
+    lifetime:
+      name: lifetime
+      in: query
+      description: "Put new lifetime"
+      schema:
+        type: number
+    
+    
+    group:
+      name: group
+      in: query
+      description: "1 = client 2 = moder 3 = admin"
+      schema:
+        type: number
+        
+    lock:
+      name: lock
+      in: query
+      description: "0 = unban 1 = ban"
+      schema:
+        type: number
+        
+    hwid:
+      name: hwid
+      in: query
+      description: "new hwid"
+      schema:
+        type: string
+        
+    signature:
+      name: signature
+      in: query
+      description: "new signature"
+      schema:
+        type: string
+        
+    password:
+      name: password
+      in: query
+      description: "new admin password "
+      schema:
+        type: string
+
+    days:
+      name: days
+      in: query
+      description: "if the license is outdated then days will be added from now"
+      schema:
+        type: string
+
+    limit:
+      name: limit
+      in: query
+      schema:
+        type: number  
+    page:
+      name: page
+      in: query
+      schema:
+        type: number  
+    
+    
+
+  
+  schemas:
+    AdminAuth:
+      type: object
+      properties:
+        status: 
+          type: string
+        message:
+          type: string
+        token:
+          type: string
+    Sign:
+      type: object
+      properties:
+        login: 
+          type: string
+        hwid:
+          type: string
+        signature:
+          type: string
+        key:
+          type: string
+    Users:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: number
+          login:
+            type: string
+          hwid:
+            type: string
+          signature:
+            type: string
+          group:
+            type: number
+          license:
+            type: string
+    Stats:
+      type: object
+      properties:
+        users: 
+          type: number
+        activeLicenses: 
+          type: number
+        soft: 
+          type: number
+    Apps:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: number
+          softName:
+            type: string
+          signature:
+            type: string
+          allUsers:
+            type: number
+          activeUsers:
+            type: number
+    Keystore:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: number
+          softName:
+            type: string
+          key:
+            type: string
+          lifetime:
+            type: number
+
+        
+    Login:
+      type: object
+      properties:
+        login: 
+          type: string
+        hwid:
+          type: string
+        signature:
+          type: string
+    Admin:
+      type: object
+      properties:
+        login: 
+          type: string
+        password:
+          type: string
+
+    Key:
+      type: object
+      properties:
+        softName: 
+          type: string
+        deadline:
+          type: number
+        amount:
+          type: number
+    App:
+      type: object
+      properties:
+        name: 
+          type: string
+        deadlines:
+          type: string
+
+    Success:
+      type: object
+      properties:
+        message:
+          type: string
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+paths:
+  /signup:
+    post:
+      tags: 
+      - Auth
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sign'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /signin:
+    post:
+      tags: 
+      - Auth
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/signin:
+    post:
+      tags: 
+      - Auth
+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Admin'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminAuth'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/key:
+    post:
+      tags: 
+      - Add items
+      parameters:
+      - $ref: '#/components/parameters/authorizationToken'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Key'
+
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        "400":
+          description: FAILED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  
+
+  /admin/stats:
+    get:
+      tags: 
+      - Stats
+      parameters:
+      - $ref: '#/components/parameters/authorizationToken'
+
+
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stats'
+        "400":
+          description: FAILED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/app:
+    post:
+      tags: 
+      - Add items
+      parameters:
+      - $ref: '#/components/parameters/authorizationToken'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/App'
+
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        "400":
+          description: FAILED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/apps:
+    
+    get:
+      tags: 
+      - Stats
+      parameters:
+      - $ref: '#/components/parameters/authorizationToken'
+      - $ref: '#/components/parameters/limit'
+      - $ref: '#/components/parameters/page'
+
+
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Apps'
+        "400":
+          description: FAILED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /admin/users:
+    get:
+      tags: 
+      - Stats
+      description: group ( 1 = client , 2 = moderator, 3 = admin )
+      parameters:
+      - $ref: '#/components/parameters/authorizationToken'
+      - $ref: '#/components/parameters/limit'
+      - $ref: '#/components/parameters/page'
+
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+        "400":
+          description: FAILED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /admin/apps/{id}:
+    delete:
+      tags: 
+      - Edit soft
+      description: delete soft
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put soft id
+      - $ref: '#/components/parameters/authorizationToken'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+                
+    put:
+      tags: 
+      - Edit soft
+      description: refresh signature
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put soft id
+      - $ref: '#/components/parameters/authorizationToken'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: 
+      - Edit soft
+      description: lock / unlock signature
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put soft id
+      - $ref: '#/components/parameters/authorizationToken'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/keystore:
+    get:
+      tags: 
+      - Stats
+      parameters:
+      - $ref: '#/components/parameters/authorizationToken'
+      - $ref: '#/components/parameters/limit'
+      - $ref: '#/components/parameters/page'
+
+
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        "400":
+          description: FAILED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /admin/keystore/{id}:
+    delete:
+      tags: 
+      - Edit key
+      description: delete key
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put key id
+      - $ref: '#/components/parameters/authorizationToken'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+                
+    put:
+      tags: 
+      - Edit key
+      description: edit key
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put soft id
+      - $ref: '#/components/parameters/authorizationToken'
+      - $ref: '#/components/parameters/softname'
+      - $ref: '#/components/parameters/lifetime'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: 
+      - Edit key
+      description: generate new code
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put soft id
+      - $ref: '#/components/parameters/authorizationToken'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+
+  /admin/users/{id}:
+    delete:
+      tags: 
+      - Edit user
+      description: delete user
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put user id
+      - $ref: '#/components/parameters/authorizationToken'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+                
+    put:
+      tags: 
+      - Edit user
+
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put user id
+      - $ref: '#/components/parameters/authorizationToken'
+      - $ref: '#/components/parameters/group'
+      - $ref: '#/components/parameters/lock'
+      - $ref: '#/components/parameters/hwid'
+      - $ref: '#/components/parameters/signature'
+      - $ref: '#/components/parameters/password'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: 
+      - Edit user
+      description: add license time
+      
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: number
+        description: Put user id
+      - $ref: '#/components/parameters/authorizationToken'
+      - $ref: '#/components/parameters/days'
+
+        
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+                  
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'

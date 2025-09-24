@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package auth;
+
+import "google/protobuf/timestamp.proto";
+
+message User {
+  string id = 1;
+  string login = 2;
+  string group = 3;
+  string hwid = 5;
+  string signature = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message UserResponse { GenericResponse answer = 1; }
+
+message GenericResponse {
+  string status = 1;
+  string message = 2;
+}

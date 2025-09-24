@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package auth;
+
+import "user.proto";
+import "rpc_signup_user.proto";
+import "rpc_signin_user.proto";
+import "admin.proto";
+import "rpc_signin_admin.proto";
+import "PanelService.proto";
+// import "rpc_add_soft.proto";
+// import "rpc_add_key.proto";
+// import "rpc_signin_admin.proto";
+// import "rpc_stats.proto";
+// import "rpc_soft.proto";
+// import "rpc_soft_edit.proto";
+// import "rpc_keys.proto";
+// import "rpc_key_edit.proto";
+// import "rpc_users.proto";
+// import "rpc_user_edit.proto";
+
+service AuthService {
+  
+  rpc SignUpUser(SignUpUserInput) returns (SignUpUserResponse) {}
+  rpc SignInUser(SignInUserInput) returns (SignInUserResponse) {}
+  rpc SignInAdmin(SignInAdminInput) returns (SignInAdminResponse) {}
+  rpc RefreshToken(RefreshTokenInput) returns (RefreshTokenResponse) {}
+  rpc GetMe(GetMeInput) returns (UserResponse) {}
+  
+}
+// service PanelService {
+
+//   rpc AddSoft(addSoftInput) returns (addSoftResponse) {}
+//   rpc AddKey(addKeyInput) returns (addKeyResponse) {}
+//   rpc PanelStats(panelStatsInput) returns (panelStatsResponse) {}
+//   rpc PanelSoft(panelSoftInput) returns (panelSoftResponse) {}
+//   rpc PanelSoftEdit(panelSoftEditInput) returns (panelSoftEditResponse) {}
+//   rpc PanelKeys(panelKeysInput) returns (panelKeysResponse) {}
+//   rpc PanelEditKey(panelKeyEditInput) returns (panelKeyEditResponse) {}
+//   rpc PanelUsers(panelUsersInput) returns (panelUsersResponse) {}
+//   rpc PanelEditUser(panelUserEditInput) returns (panelUserEditResponse) {}
+
+// }
+
+message GetMeInput { string access_token = 1; }
+message RefreshTokenInput { string refresh_token = 1; }
+message RefreshTokenResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+}

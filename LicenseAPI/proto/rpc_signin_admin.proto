@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package panel;
+
+import "admin.proto";
+
+message SignInAdminInput {
+  string login = 1;
+  string password = 2;
+}
+message JwtAnswer {
+  string status = 1;
+  string message = 2;
+  string token = 3;
+}
+
+message SignInAdminResponse {JwtAnswer answer = 1;}

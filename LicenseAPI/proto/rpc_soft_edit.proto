@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package panel;
+
+import "admin.proto";
+
+message panelSoftEditInput {
+  string token = 1;
+  string id = 2;
+  int32 method = 3;
+}
+
+
+message panelSoftEditResponse { GenericResponse message = 1;}

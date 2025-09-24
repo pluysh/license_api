@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package panel;
+
+import "admin.proto";
+
+message addSoftInput {
+  string deadlines = 1;
+  string name = 2;
+  string token = 3;
+}
+
+message addSoftResponse { GenericResponse message = 1; }

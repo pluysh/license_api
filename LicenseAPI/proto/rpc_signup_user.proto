@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package auth;
+
+import "user.proto";
+
+message SignUpUserInput {
+  string login = 1;
+  string hwid = 2;
+  string signature = 3;
+  string key = 4;
+  string token = 5;
+}
+
+message SignUpUserResponse { GenericResponse answer = 1; }

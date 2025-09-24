@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package panel;
+
+import "admin.proto";
+
+message addKeyInput {
+  string softName = 1;
+  string deadline = 2;
+  string amount = 3;
+  string token = 4;
+}
+
+
+message addKeyResponse { GenericResponse message = 1;}

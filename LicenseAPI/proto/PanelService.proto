@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package panel;
+
+import "rpc_add_soft.proto";
+import "rpc_add_key.proto";
+import "rpc_signin_admin.proto";
+import "rpc_stats.proto";
+import "rpc_soft.proto";
+import "rpc_soft_edit.proto";
+import "rpc_keys.proto";
+import "rpc_key_edit.proto";
+import "rpc_users.proto";
+import "rpc_user_edit.proto";
+
+
+service PanelService {
+
+    rpc AddSoft(addSoftInput) returns (addSoftResponse) {}
+    rpc AddKey(addKeyInput) returns (addKeyResponse) {}
+    rpc PanelStats(panelStatsInput) returns (panelStatsResponse) {}
+    rpc PanelSoft(panelSoftInput) returns (panelSoftResponse) {}
+    rpc PanelSoftEdit(panelSoftEditInput) returns (panelSoftEditResponse) {}
+    rpc PanelKeys(panelKeysInput) returns (panelKeysResponse) {}
+    rpc PanelEditKey(panelKeyEditInput) returns (panelKeyEditResponse) {}
+    rpc PanelUsers(panelUsersInput) returns (panelUsersResponse) {}
+    rpc PanelEditUser(panelUserEditInput) returns (panelUserEditResponse) {}
+  
+  }

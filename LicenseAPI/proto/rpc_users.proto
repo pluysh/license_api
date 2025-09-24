@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package panel;
+
+import "admin.proto";
+
+message panelUsersInput {
+  string token = 1;
+  string limit = 2;
+  string page = 3;
+}
+
+message panelUsers{
+    string array = 1;
+}
+
+message panelUsersResponse { panelUsers answer = 1;}
